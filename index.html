@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Duulinio | Nebius Study Map + Xodex Quiz Bank</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">Duulinio Style Study App</p>
+        <h1>Nebius Study Map + Xodex Quiz Bank</h1>
+        <p class="subtitle">
+          Learn platform terminology with a clear path, read-aloud support, and pronunciation guides.
+        </p>
+      </div>
+      <button id="stopSpeech" class="secondary">Stop Voice</button>
+    </header>
+
+    <main>
+      <section class="panel settings" aria-labelledby="settingsTitle">
+        <h2 id="settingsTitle">Dyslexia-Friendly Controls</h2>
+        <div class="settings-grid">
+          <label>
+            Font
+            <select id="fontSelect">
+              <option value="lexend">Lexend</option>
+              <option value="atkinson">Atkinson Hyperlegible</option>
+              <option value="opendyslexic">OpenDyslexic</option>
+            </select>
+          </label>
+
+          <label>
+            Text size
+            <input id="textSize" type="range" min="16" max="25" step="1" value="19" />
+          </label>
+
+          <label>
+            Line spacing
+            <input id="lineSpacing" type="range" min="1.4" max="2.4" step="0.1" value="1.8" />
+          </label>
+
+          <label>
+            Letter spacing
+            <input id="letterSpacing" type="range" min="0" max="0.18" step="0.01" value="0.06" />
+          </label>
+
+          <label>
+            Speech rate
+            <input id="speechRate" type="range" min="0.6" max="1.1" step="0.05" value="0.8" />
+          </label>
+
+          <label class="checkbox-row">
+            <input id="autoRead" type="checkbox" checked />
+            Auto read new cards/questions
+          </label>
+        </div>
+      </section>
+
+      <section class="tabs" role="tablist" aria-label="Learning Modes">
+        <button class="tab active" data-tab="study" role="tab" aria-selected="true">Study Map</button>
+        <button class="tab" data-tab="quiz" role="tab" aria-selected="false">Quiz Bank</button>
+        <button class="tab" data-tab="progress" role="tab" aria-selected="false">Progress</button>
+      </section>
+
+      <section id="studyTab" class="tab-panel active" role="tabpanel">
+        <article class="panel map-intro">
+          <h2>What ties this together?</h2>
+          <p>
+            Think of Nebius as a layered AI stack: <strong>Infrastructure → Orchestration → Runtime/Serving → Token Factory → Agent enablement</strong>.
+            This map walks from low-level compute concepts to production agent systems.
+          </p>
+        </article>
+
+        <div class="study-layout">
+          <aside class="panel">
+            <h3>Lesson Path</h3>
+            <ol id="modulePath" class="module-path"></ol>
+          </aside>
+
+          <article class="panel term-card" aria-live="polite">
+            <p id="termLayer" class="tag"></p>
+            <h3 id="termTitle"></h3>
+            <p id="termChunked" class="chunked"></p>
+            <p id="termPronunciation" class="pronunciation"></p>
+            <p id="termDefinition"></p>
+            <p id="termExample" class="example"></p>
+
+            <div class="button-row">
+              <button id="prevTerm" class="secondary">Previous</button>
+              <button id="nextTerm">Next</button>
+            </div>
+
+            <div class="button-row">
+              <button id="readCard" class="secondary">Read Card Aloud</button>
+              <button id="sayTerm" class="secondary">Pronunciation Practice</button>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section id="quizTab" class="tab-panel" role="tabpanel">
+        <div class="quiz-layout">
+          <article class="panel">
+            <h2>Xodex Quiz Bank</h2>
+            <p class="muted">
+              47 questions across Core Concepts, Virtualization + HPC, Linux Reliability, Nebius Platform, and 2026 Themes.
+            </p>
+            <div class="button-row">
+              <button id="startQuiz">Start / Restart Quiz</button>
+              <button id="readQuestion" class="secondary">Read Question Aloud</button>
+            </div>
+            <div class="button-row">
+              <button id="downloadCsv" class="secondary">Download CSV</button>
+              <button id="downloadTsv" class="secondary">Download TSV</button>
+            </div>
+          </article>
+
+          <article class="panel" aria-live="polite">
+            <p id="quizMeta" class="tag">Press Start to begin.</p>
+            <h3 id="quizQuestion">Quiz questions will appear here.</h3>
+            <form id="quizForm" class="options"></form>
+            <div class="button-row">
+              <button id="submitAnswer">Submit Answer</button>
+              <button id="nextQuestion" class="secondary">Next Question</button>
+            </div>
+            <p id="quizFeedback" class="feedback"></p>
+            <p id="quizExplanation" class="muted"></p>
+          </article>
+        </div>
+      </section>
+
+      <section id="progressTab" class="tab-panel" role="tabpanel">
+        <article class="panel">
+          <h2>Progress Tracker</h2>
+          <p id="studyProgressText"></p>
+          <div class="progress-wrap"><div id="studyProgressBar" class="progress-bar"></div></div>
+          <p id="quizProgressText"></p>
+          <div class="progress-wrap"><div id="quizProgressBar" class="progress-bar"></div></div>
+        </article>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
